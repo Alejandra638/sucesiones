@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progresiones – Resumen y Autoevaluación</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --card: #20243a;
+    --border: #2e3250;
+    --accent-a: #6c8eff;   /* azul – aritmética */
+    --accent-g: #4ecdc4;   /* verde-agua – geométrica */
+    --accent-s: #f7c948;   /* amarillo – sumatoria/productorio */
+    --accent-r: #ff6b6b;   /* rojo – respuesta incorrecta */
+    --text: #e8eaf0;
+    --muted: #8a8fa8;
+    --formula-bg: #12162b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 0 16px 60px;
+  }
+
+  /* ── HEADER ─────────────────────────────── */
+  header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  header .eyebrow {
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-size: clamp(26px,5vw,42px);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  header h1 span.a { color: var(--accent-a); }
+  header h1 span.g { color: var(--accent-g); }
+  header p.sub { color: var(--muted); font-size: 14px; }
+
+  /* ── NAV TABS ─────────────────────────── */
+  .tabs {
+    max-width: 860px;
+    margin: 28px auto 0;
+    display: flex;
+    gap: 6px;
+  }
+  .tab-btn {
+    padding: 9px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all .2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--card);
+    color: var(--text);
+    border-color: var(--accent-a);
+  }
+
+  /* ── MAIN CONTENT ─────────────────────── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .section { display: none; padding-top: 36px; }
+  .section.visible { display: block; }
+
+  /* ── SECTION TITLES ───────────────────── */
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 28px 0 10px;
+    color: var(--accent-a);
+  }
+  h3.g { color: var(--accent-g); }
+  h3.y { color: var(--accent-s); }
+
+  p { margin-bottom: 12px; }
+
+  /* ── DEFINITION BOX ───────────────────── */
+  .def {
+    background: var(--formula-bg);
+    border-left: 3px solid var(--accent-a);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .def.g { border-left-color: var(--accent-g); }
+  .def.y { border-left-color: var(--accent-s); }
+  .def strong { display: block; font-size: 12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+
+  /* ── FORMULA ──────────────────────────── */
+  .formula-box {
+    background: var(--formula-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin: 12px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    overflow-x: auto;
+  }
+  .formula-box .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing:.08em;
+    margin-bottom: 6px;
+  }
+
+  /* ── EXAMPLE CARD ─────────────────────── */
+  .example {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .example .ex-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color: var(--accent-s);
+    margin-bottom: 8px;
+  }
+  .example code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    color: var(--accent-s);
+  }
+
+  /* ── TABLE ────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 13.5px;
+  }
+  th {
+    background: var(--card);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing:.06em;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  td code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent-a);
+  }
+  td.g code { color: var(--accent-g); }
+
+  /* ── QUIZ ─────────────────────────────── */
+  .quiz-intro {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .quiz-intro strong { color: var(--text); }
+
+  .q-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .q-head {
+    padding: 14px 18px;
+    font-weight: 600;
+    font-size: 14.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-num {
+    display: inline-block;
+    background: var(--accent-a);
+    color: #000;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 1px 7px;
+    margin-right: 8px;
+  }
+  .q-opts { padding: 12px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .15s;
+    font-size: 14px;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    color: var(--text);
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--accent-a); }
+  .q-opt .opt-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 18px;
+    padding-top: 1px;
+  }
+  .q-opt.correct { border-color: var(--accent-g); background: rgba(78,205,196,.08); }
+  .q-opt.correct .opt-letter { color: var(--accent-g); }
+  .q-opt.wrong { border-color: var(--accent-r); background: rgba(255,107,107,.08); }
+  .q-opt.wrong .opt-letter { color: var(--accent-r); }
+
+  .q-feedback {
+    margin: 0 18px 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .q-feedback.show { display: block; }
+  .q-feedback.ok { background: rgba(78,205,196,.1); border-left: 3px solid var(--accent-g); }
+  .q-feedback.fail { background: rgba(255,107,107,.1); border-left: 3px solid var(--accent-r); }
+
+  /* ── SCORE ────────────────────────────── */
+  #score-area { display: none; }
+  #score-area.show { display: block; }
+  .score-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 28px 24px;
+    text-align: center;
+    margin-top: 24px;
+  }
+  .score-number {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .score-label { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+  .score-msg { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .restart-btn {
+    margin-top: 18px;
+    padding: 10px 28px;
+    background: var(--accent-a);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  .restart-btn:hover { opacity: .85; }
+
+  /* ── CHIP PILLS ───────────────────────── */
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .pill.a { background: rgba(108,142,255,.15); color: var(--accent-a); }
+  .pill.g { background: rgba(78,205,196,.15); color: var(--accent-g); }
+
+  ul { padding-left: 22px; margin-bottom: 12px; }
+  ul li { margin-bottom: 5px; }
+
+  .tip {
+    display: flex;
+    gap: 10px;
+    background: rgba(247,201,72,.06);
+    border: 1px solid rgba(247,201,72,.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    margin: 14px 0;
+  }
+  .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Álgebra y Cálculo Numérico · FCEyJ – UNLPam · Capítulo 10</p>
+  <h1>Sucesiones y <span class="a">Progresiones</span><br><span class="g">Aritméticas y Geométricas</span></h1>
+  <p class="sub">Resumen de definiciones, fórmulas clave y ejemplos · Incluye autoevaluación al final</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('resumen', this)">📖 Resumen</button>
+  <button class="tab-btn" onclick="switchTab('formulas', this)">🧮 Fórmulas</button>
+  <button class="tab-btn" onclick="switchTab('quiz', this)">✅ Autoevaluación</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 1: RESUMEN
+═════════════════════════════════════════════════ -->
+<div class="main">
+<div id="resumen" class="section visible">
+
+  <h2>1 · Sucesiones numéricas</h2>
+
+  <div class="def">
+    <strong>Definición</strong>
+    Una <strong>sucesión numérica</strong> es un conjunto de valores ordenados que responden a una ley de formación, que permite enumerarlos y disponerlos en un orden determinado.
+  </div>
+
+  <p>Cada elemento se llama <strong>término</strong> de la sucesión. El término <em>aₙ</em> se llama <strong>término general</strong> o enésimo término: conocerlo permite calcular cualquier término de la sucesión.</p>
+
+  <div class="example">
+    <div class="ex-label">Ejemplos de sucesiones</div>
+    <ul>
+      <li>Números naturales: <code>1, 2, 3, 4, 5, …</code> — término general: <code>aₙ = n</code></li>
+      <li>Cuadrados de naturales: <code>1, 4, 9, 16, 25, …</code> — término general: <code>aₙ = n²</code></li>
+      <li>Números pares: <code>2, 4, 6, 8, …</code> — término general: <code>aₙ = 2n</code></li>
+    </ul>
+  </div>
+
+  <ul>
+    <li><strong>Sucesión finita:</strong> tiene un número determinado de términos (existe un último).</li>
+    <li><strong>Sucesión infinita:</strong> no tiene último término.</li>
+  </ul>
+
+  <h3 class="y">Sumatoria y Productorio</h3>
+
+  <div class="def y">
+    <strong>Sumatoria (Σ)</strong>
+    Notación abreviada para expresar la suma de términos de una sucesión cuya ley de formación es expresable con una fórmula.
+    <br><br>
+    <code>Σ aₖ  (k=1 a n)</code> = a₁ + a₂ + a₃ + … + aₙ
+  </div>
+
+  <div class="def y">
+    <strong>Productorio (Π)</strong>
+    Notación abreviada para expresar el producto de términos de una sucesión.
+    <br><br>
+    <code>Π aₖ  (k=1 a n)</code> = a₁ · a₂ · a₃ · … · aₙ
+  </div>
+
+  <div class="example">
+    <div class="ex-label">Ejemplos de sumatoria</div>
+    <p><code>3 + 6 + 9 + … + 90 = Σ 3i  (i=1 a 30)</code></p>
+    <p><code>Σ k²  (k=3 a 7) = 9 + 16 + 25 + 36 + 49</code></p>
+  </div>
+
+  <div class="def y">
+    <strong>Factorial (n!)</strong>
+    El factorial de un número natural <em>n</em> es el producto de los <em>n</em> primeros números naturales:
+    <br><br>
+    <code>n! = n · (n−1) · (n−2) · … · 3 · 2 · 1</code>
+    <br><br>
+    Por convención: <code>0! = 1</code>
+  </div>
+
+  <div class="example">
+    <div class="ex-label">Ejemplos de factorial</div>
+    <p><code>4! = 4 · 3 · 2 · 1 = 24</code></p>
+    <p><code>5! = 5 · 4! = 120</code></p>
+    <p><code>8 · 7 · 6 · 5 = 8! / 4!</code></p>
+  </div>
+
+  <!-- ─── ARITMÉTICA ─── -->
+  <h2 style="margin-top:40px">2 · Progresión Aritmética <span class="pill a">PA</span></h2>
+
+  <div class="def">
+    <strong>Definición</strong>
+    Sucesión en la que cada término (excepto el primero) se obtiene sumando al anterior un valor constante llamado <strong>diferencia (d)</strong>.
+  </div>
+
+  <div class="example">
+    <div class="ex-label">Ejemplos</div>
+    <ul>
+      <li><code>1, 4, 7, 10, 13, …</code> → d = 3 (creciente)</li>
+      <li><code>8, 4, 0, −4, …</code> → d = −4 (decreciente)</li>
+      <li><code>½, 1, 3/2, 2, 5/2, …</code> → d = ½ (creciente)</li>
+    </ul>
+  </div>
+
+  <h3>Elementos y fórmulas</h3>
+
+  <table>
+    <thead>
+      <tr><th>¿Qué querés calcular?</th><th>Fórmula</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Término n-ésimo</td><td><code>aₙ = a₁ + (n−1)·d</code></td></tr>
+      <tr><td>Primer término</td><td><code>a₁ = aₙ − (n−1)·d</code></td></tr>
+      <tr><td>Diferencia d</td><td><code>d = (aₙ − a₁) / (n−1)</code></td></tr>
+      <tr><td>Cantidad / lugar n</td><td><code>n = (aₙ − a₁)/d + 1</code></td></tr>
+      <tr><td>Suma de n términos</td><td><code>Sₙ = n · (a₁ + aₙ) / 2</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <span class="tip-icon">💡</span>
+    <span><strong>Propiedad clave:</strong> en una PA finita, la suma de dos términos equidistantes de los extremos es siempre igual a la suma de los extremos: <code>a₁₊ₖ + aₙ₋ₖ = a₁ + aₙ</code>. Gauss usó esto para sumar 1 a 100 en segundos: 50 pares, cada uno suma 101 → 5050.</span>
+  </div>
+
+  <div class="example">
+    <div class="ex-label">Aplicación – Interés simple</div>
+    <p>Si invertís $10.000 al 6% semestral simple, los montos forman una PA con <code>a₁ = 10.000</code> y <code>d = 600</code>.</p>
+    <p>Al 4° semestre: <code>a₅ = 10.000 + 4·600 = 12.400</code> — fórmula financiera: <code>M = C + t·C·i</code></p>
+  </div>
+
+  <!-- ─── GEOMÉTRICA ─── -->
+  <h2 style="margin-top:40px">3 · Progresión Geométrica <span class="pill g">PG</span></h2>
+
+  <div class="def g">
+    <strong>Definición</strong>
+    Sucesión en la que cada término (excepto el primero) resulta de multiplicar el anterior por un valor constante llamado <strong>razón (r)</strong>.
+  </div>
+
+  <div class="example">
+    <div class="ex-label">Ejemplos</div>
+    <ul>
+      <li><code>1, 2, 4, 8, 16, …</code> → r = 2 (creciente)</li>
+      <li><code>27, 9, 3, 1, 1/3, …</code> → r = 1/3 (decreciente)</li>
+      <li><code>12, −6, 3, −3/2, …</code> → r = −1/2 (oscilante atenuada)</li>
+    </ul>
+  </div>
+
+  <h3 class="g">Elementos y fórmulas</h3>
+
+  <table>
+    <thead>
+      <tr><th>¿Qué querés calcular?</th><th>Fórmula</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Término n-ésimo</td><td class="g"><code>aₙ = a₁ · r^(n−1)</code></td></tr>
+      <tr><td>Primer término</td><td class="g"><code>a₁ = aₙ / r^(n−1)</code></td></tr>
+      <tr><td>Razón r</td><td class="g"><code>r = ⁽ⁿ⁻¹⁾√(aₙ/a₁)</code></td></tr>
+      <tr><td>Lugar n (método logarítmico)</td><td class="g"><code>n = (log aₙ − log a₁) / log r  + 1</code></td></tr>
+      <tr><td>Suma de n términos (r ≠ 1)</td><td class="g"><code>Sₙ = a₁·(rⁿ − 1) / (r − 1)</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <span class="tip-icon">💡</span>
+    <span><strong>Propiedad clave:</strong> en una PG finita, el producto de dos términos equidistantes de los extremos es igual al producto de los extremos: <code>a₁₊ₖ · aₙ₋ₖ = a₁ · aₙ</code>.</span>
+  </div>
+
+  <div class="example">
+    <div class="ex-label">Aplicación – Interés compuesto</div>
+    <p>Si invertís $10.000 al 6% semestral compuesto, los montos forman una PG con <code>a₁ = 10.000</code> y <code>r = 1,06</code>.</p>
+    <p>Al 4° semestre: <code>a₅ = 10.000 · (1,06)⁴ ≈ 12.624,77</code> — fórmula financiera: <code>M = C · (1+i)ᵗ</code></p>
+  </div>
+
+  <div class="example">
+    <div class="ex-label">Anualidades (valor actual)</div>
+    <p>Si hacés <em>n</em> pagos iguales <em>P</em> al final de cada período a tasa <em>i</em>, los valores actuales forman una PG de razón <code>1/(1+i)</code>. El valor actual total es:</p>
+    <p><code>VA = P · [(1+i)ⁿ − 1] / [(1+i)ⁿ · i]</code></p>
+  </div>
+
+  <h2 style="margin-top:40px">4 · Comparación rápida</h2>
+  <table>
+    <thead>
+      <tr><th></th><th>Progresión Aritmética</th><th>Progresión Geométrica</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Operación</td><td>Suma constante d</td><td>Multiplicación constante r</td></tr>
+      <tr><td>Nombre constante</td><td>Diferencia (d)</td><td>Razón (r)</td></tr>
+      <tr><td>Término n-ésimo</td><td><code>a₁ + (n−1)d</code></td><td class="g"><code>a₁ · rⁿ⁻¹</code></td></tr>
+      <tr><td>Suma n términos</td><td><code>n(a₁+aₙ)/2</code></td><td class="g"><code>a₁(rⁿ−1)/(r−1)</code></td></tr>
+      <tr><td>Propiedad extremos</td><td>Suma = cte</td><td>Producto = cte</td></tr>
+      <tr><td>Aplicación financiera</td><td>Interés simple</td><td>Interés compuesto</td></tr>
+    </tbody>
+  </table>
+
+</div><!-- /resumen -->
+
+
+<!-- ══════════════════════════════════════════════
+     TAB 2: FÓRMULAS
+═════════════════════════════════════════════════ -->
+<div id="formulas" class="section">
+  <h2>Fichas de fórmulas</h2>
+
+  <h3>Sumatoria / Productorio / Factorial</h3>
+  <div class="formula-box">
+    <div class="label">Sumatoria</div>
+    Σ aₖ (k=i a n) = aᵢ + aᵢ₊₁ + … + aₙ<br>
+    Cantidad de sumandos = |n − i| + 1
+  </div>
+  <div class="formula-box">
+    <div class="label">Productorio</div>
+    Π aₖ (k=1 a n) = a₁ · a₂ · … · aₙ
+  </div>
+  <div class="formula-box">
+    <div class="label">Factorial</div>
+    n! = n · (n−1) · (n−2) · … · 2 · 1<br>
+    0! = 1<br>
+    (n+1)! = (n+1) · n!<br>
+    Cociente: n·(n−1)·…·(n−p) = n! / (n−p−1)!
+  </div>
+
+  <h3>Progresión Aritmética (PA)</h3>
+  <div class="formula-box">
+    <div class="label">Término general</div>
+    aₙ = a₁ + (n − 1) · d
+  </div>
+  <div class="formula-box">
+    <div class="label">Primer término</div>
+    a₁ = aₙ − (n − 1) · d
+  </div>
+  <div class="formula-box">
+    <div class="label">Diferencia</div>
+    d = (aₙ − a₁) / (n − 1)
+  </div>
+  <div class="formula-box">
+    <div class="label">Número de términos / ubicación</div>
+    n = (aₙ − a₁) / d  +  1
+  </div>
+  <div class="formula-box">
+    <div class="label">Suma de n términos</div>
+    Sₙ = n · (a₁ + aₙ) / 2
+  </div>
+  <div class="formula-box">
+    <div class="label">Propiedad (términos equidistantes)</div>
+    a₁₊ₖ + aₙ₋ₖ = a₁ + aₙ   para todo k natural
+  </div>
+
+  <h3 class="g">Progresión Geométrica (PG)</h3>
+  <div class="formula-box">
+    <div class="label">Término general</div>
+    aₙ = a₁ · r^(n − 1)
+  </div>
+  <div class="formula-box">
+    <div class="label">Primer término</div>
+    a₁ = aₙ / r^(n − 1)
+  </div>
+  <div class="formula-box">
+    <div class="label">Razón</div>
+    r = ⁽ⁿ⁻¹⁾√( aₙ / a₁ )
+  </div>
+  <div class="formula-box">
+    <div class="label">Número de términos (via logaritmos)</div>
+    n = ( log aₙ − log a₁ ) / log r  +  1
+  </div>
+  <div class="formula-box">
+    <div class="label">Suma de n términos (r ≠ 1)</div>
+    Sₙ = a₁ · (rⁿ − 1) / (r − 1)   [si r > 1]<br>
+    Sₙ = a₁ · (1 − rⁿ) / (1 − r)   [si r < 1]
+  </div>
+  <div class="formula-box">
+    <div class="label">Propiedad (términos equidistantes)</div>
+    a₁₊ₖ · aₙ₋ₖ = a₁ · aₙ   para todo k natural
+  </div>
+
+  <h3 class="g">Aplicaciones financieras</h3>
+  <div class="formula-box">
+    <div class="label">Interés simple (PA)</div>
+    M = C + t · C · i   →   M = C · (1 + t·i)<br>
+    I = t · C · i   (interés ganado)
+  </div>
+  <div class="formula-box">
+    <div class="label">Interés compuesto (PG)</div>
+    M = C · (1 + i)ᵗ
+    Valor actual: C = M / (1 + i)ᵗ
+  </div>
+  <div class="formula-box">
+    <div class="label">Valor actual de anualidad</div>
+    VA = P · [ (1+i)ⁿ − 1 ] / [ (1+i)ⁿ · i ]
+  </div>
+</div><!-- /formulas -->
+
+
+<!-- ══════════════════════════════════════════════
+     TAB 3: QUIZ
+═════════════════════════════════════════════════ -->
+<div id="quiz" class="section">
+  <h2>Autoevaluación</h2>
+  <div class="quiz-intro">
+    <strong>15 preguntas</strong> — conceptos, definiciones, fórmulas y cálculos del capítulo.<br>
+    Hacé click en la opción que creés correcta. Ves el feedback al instante.
+  </div>
+
+  <div id="quiz-container"></div>
+  <div id="score-area">
+    <div class="score-card">
+      <div class="score-number" id="score-num"></div>
+      <div class="score-label">respuestas correctas de 15</div>
+      <div class="score-msg" id="score-msg"></div>
+      <button class="restart-btn" onclick="restartQuiz()">Volver a intentar</button>
+    </div>
+  </div>
+</div><!-- /quiz -->
+
+</div><!-- /main -->
+
+<script>
+// ── TABS ────────────────────────────────────────────
+function switchTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+}
+
+// ── QUIZ DATA ────────────────────────────────────────
+const questions = [
+  {
+    q: "¿Qué es el término general aₙ de una sucesión?",
+    opts: [
+      "El primer término de la sucesión",
+      "Una fórmula que permite calcular cualquier término conociendo su posición n",
+      "La suma de todos los términos hasta el n-ésimo",
+      "El último término de una sucesión finita"
+    ],
+    ans: 1,
+    fb: "El término general aₙ es la fórmula de la ley de formación. Conocerlo permite obtener cualquier término asignando el valor de n."
+  },
+  {
+    q: "En una progresión aritmética: 2, 5, 8, 11, … ¿cuál es la diferencia d?",
+    opts: ["d = 2", "d = 3", "d = 5", "d = 11"],
+    ans: 1,
+    fb: "Cada término se obtiene sumando 3 al anterior: 5−2=3, 8−5=3, 11−8=3. Por lo tanto d = 3."
+  },
+  {
+    q: "¿Cuál es la fórmula del término general de una progresión aritmética?",
+    opts: [
+      "aₙ = a₁ · r^(n−1)",
+      "aₙ = a₁ + n · d",
+      "aₙ = a₁ + (n−1) · d",
+      "aₙ = n · a₁ / d"
+    ],
+    ans: 2,
+    fb: "La fórmula correcta es aₙ = a₁ + (n−1)·d. El exponente es (n−1) porque al primer término no le preceden términos, al segundo le precede 1, etc."
+  },
+  {
+    q: "En la PA 1, 4, 7, 10, … ¿cuál es el término que ocupa el lugar 27?",
+    opts: ["76", "79", "82", "73"],
+    ans: 1,
+    fb: "a₂₇ = 1 + (27−1)·3 = 1 + 26·3 = 1 + 78 = 79."
+  },
+  {
+    q: "¿Cómo se calcula la suma de los n primeros términos de una PA?",
+    opts: [
+      "Sₙ = a₁ · rⁿ",
+      "Sₙ = n · (a₁ + aₙ) / 2",
+      "Sₙ = (aₙ − a₁) / d",
+      "Sₙ = a₁ + aₙ"
+    ],
+    ans: 1,
+    fb: "Sₙ = n·(a₁+aₙ)/2. Es la semisuma de extremos multiplicada por la cantidad de términos. Gauss la descubrió a los 10 años al sumar del 1 al 100."
+  },
+  {
+    q: "¿Cuál de estas sucesiones es una progresión geométrica?",
+    opts: [
+      "3, 6, 9, 12, …",
+      "1, 3, 6, 10, …",
+      "2, 6, 18, 54, …",
+      "5, 8, 11, 14, …"
+    ],
+    ans: 2,
+    fb: "En 2, 6, 18, 54, … cada término se obtiene multiplicando el anterior por 3 (razón r = 3). Las demás son PA o sucesiones sin patrón geométrico."
+  },
+  {
+    q: "¿Qué nombre recibe el valor constante por el que se multiplica en una PG?",
+    opts: ["Diferencia", "Término general", "Razón", "Factor común"],
+    ans: 2,
+    fb: "En una progresión geométrica, el valor constante de multiplicación se llama razón (r). En la PA el valor constante de suma se llama diferencia (d)."
+  },
+  {
+    q: "En la PG 27, 9, 3, 1, 1/3, … ¿cuál es la razón r?",
+    opts: ["r = 3", "r = −3", "r = 1/3", "r = −1/3"],
+    ans: 2,
+    fb: "9/27 = 1/3, 3/9 = 1/3, etc. La razón es r = 1/3. Como 0 < r < 1 y a₁ > 0, la progresión es decreciente."
+  },
+  {
+    q: "¿Cuál es el término general de una progresión geométrica?",
+    opts: [
+      "aₙ = a₁ + (n−1)·r",
+      "aₙ = a₁ · r^(n−1)",
+      "aₙ = a₁ · n · r",
+      "aₙ = a₁ / r^n"
+    ],
+    ans: 1,
+    fb: "La fórmula es aₙ = a₁ · r^(n−1). El exponente es (n−1) porque al primer término le corresponde r⁰ = 1."
+  },
+  {
+    q: "¿Cuánto vale 5! (factorial de 5)?",
+    opts: ["25", "60", "100", "120"],
+    ans: 3,
+    fb: "5! = 5 · 4 · 3 · 2 · 1 = 120. También: 5! = 5 · 4! = 5 · 24 = 120."
+  },
+  {
+    q: "¿Qué tipo de progresión describe el crecimiento de capital a interés compuesto?",
+    opts: [
+      "Progresión aritmética",
+      "Progresión geométrica",
+      "Sucesión de números primos",
+      "Sucesión de cuadrados"
+    ],
+    ans: 1,
+    fb: "A interés compuesto, cada monto se obtiene multiplicando el anterior por (1+i). Eso es exactamente una PG con razón r = 1+i."
+  },
+  {
+    q: "¿Qué describe la propiedad de términos equidistantes en una PA finita?",
+    opts: [
+      "El producto de dos términos opuestos siempre es constante",
+      "La suma de dos términos equidistantes de los extremos es igual a la suma de los extremos",
+      "Cada término es la media de los dos adyacentes solo si d = 1",
+      "La diferencia entre términos opuestos es cero"
+    ],
+    ans: 1,
+    fb: "En una PA: a₁₊ₖ + aₙ₋ₖ = a₁ + aₙ siempre. Gauss lo usó: 1+100 = 2+99 = 3+98 = … = 101, y hay 50 pares → 5050."
+  },
+  {
+    q: "¿Cuántos sumandos tiene la sumatoria Σ k² con k de 3 a 7?",
+    opts: ["4", "5", "6", "7"],
+    ans: 1,
+    fb: "Cantidad = (límite superior − límite inferior) + 1 = (7−3)+1 = 5. Los sumandos son k=3,4,5,6,7."
+  },
+  {
+    q: "En la PG 1, 2, 4, 8, 16, … ¿cuál es el término que ocupa el lugar 10?",
+    opts: ["256", "512", "1024", "128"],
+    ans: 1,
+    fb: "a₁₀ = 1 · 2^(10−1) = 2⁹ = 512."
+  },
+  {
+    q: "¿A qué progresión corresponde el interés simple y a cuál el interés compuesto?",
+    opts: [
+      "Ambos a progresión aritmética",
+      "Simple → PA, Compuesto → PG",
+      "Simple → PG, Compuesto → PA",
+      "Ambos a progresión geométrica"
+    ],
+    ans: 1,
+    fb: "En interés simple el aumento periódico es constante (d = C·i) → PA. En interés compuesto cada monto se multiplica por (1+i) → PG."
+  }
+];
+
+let answered = 0;
+let correct = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  answered = 0;
+  correct = 0;
+  document.getElementById('score-area').classList.remove('show');
+
+  questions.forEach((q, qi) => {
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.id = 'q-' + qi;
+
+    const head = document.createElement('div');
+    head.className = 'q-head';
+    head.innerHTML = `<span class="q-num">${qi+1}</span>${q.q}`;
+    block.appendChild(head);
+
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+
+    q.opts.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'q-opt';
+      btn.innerHTML = `<span class="opt-letter">${String.fromCharCode(65+oi)}</span><span>${opt}</span>`;
+      btn.onclick = () => checkAnswer(qi, oi, btn, block);
+      opts.appendChild(btn);
+    });
+    block.appendChild(opts);
+
+    const fb = document.createElement('div');
+    fb.className = 'q-feedback';
+    fb.id = 'fb-' + qi;
+    block.appendChild(fb);
+
+    container.appendChild(block);
+  });
+}
+
+function checkAnswer(qi, chosen, btn, block) {
+  const btns = block.querySelectorAll('.q-opt');
+  btns.forEach(b => b.disabled = true);
+
+  const q = questions[qi];
+  const fb = document.getElementById('fb-' + qi);
+
+  if (chosen === q.ans) {
+    btn.classList.add('correct');
+    fb.className = 'q-feedback show ok';
+    fb.innerHTML = '✅ ' + q.fb;
+    correct++;
+  } else {
+    btn.classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    fb.className = 'q-feedback show fail';
+    fb.innerHTML = '❌ Incorrecto. ' + q.fb;
+  }
+
+  answered++;
+  if (answered === questions.length) showScore();
+}
+
+function showScore() {
+  const area = document.getElementById('score-area');
+  area.classList.add('show');
+  const pct = Math.round(correct / questions.length * 100);
+
+  document.getElementById('score-num').textContent = correct + ' / ' + questions.length;
+  document.getElementById('score-num').style.color =
+    pct >= 80 ? 'var(--accent-g)' : pct >= 60 ? 'var(--accent-s)' : 'var(--accent-r)';
+
+  let msg;
+  if (pct === 100) msg = '🏆 ¡Perfecto! Dominás el tema completamente.';
+  else if (pct >= 80) msg = '🎯 Muy bien. Revisá las que fallaste.';
+  else if (pct >= 60) msg = '📖 Bien encaminado/a. Repasá las fórmulas.';
+  else msg = '💪 Volvé al resumen y reintentá.';
+
+  document.getElementById('score-msg').textContent = msg;
+  area.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function restartQuiz() {
+  buildQuiz();
+  document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth' });
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
